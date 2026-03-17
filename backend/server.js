@@ -33,7 +33,7 @@ let useMongo = Boolean(MONGODB_URI);
 app.use(cors({ origin: '*', credentials: true }));
 app.use(express.json());
 // Serve index.html and admin.html from parent folder
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(__dirname));
 
 // ─────────────────────────────────────────────────
 // DATABASE
