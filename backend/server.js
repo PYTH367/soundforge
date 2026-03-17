@@ -22,7 +22,7 @@ const { connectDB, mongoose } = require('./config/db');
 const Database = require('better-sqlite3');
 
 const app    = express();
-const PORT   = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
 const SECRET = process.env.JWT_SECRET || 'soundforge_default_secret_change_me';
 const MONGODB_URI = process.env.MONGODB_URI || process.env.DATABASE_URL;
 let useMongo = Boolean(MONGODB_URI);
@@ -533,7 +533,7 @@ app.get('/api/health', async (req, res) => {
 (async () => {
   try {
     await initDatabase();
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0',() => {
       console.log(`\n  🎵  SoundForge is running!\n`);
       console.log(`  Website     →  http://localhost:${PORT}`);
       console.log(`  Admin Panel →  http://localhost:${PORT}/admin.html`);
